@@ -43,5 +43,8 @@
   "license": "ISC",
   "overrides": {
     "ws": "^8.23.1"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
