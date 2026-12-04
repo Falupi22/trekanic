@@ -1,5 +1,6 @@
 import { Anchor, Button, Group, Paper, Text } from "@mantine/core"
 import { useState } from "react"
+import { Link } from "react-router-dom"
 import { getConsent, measurementId, setConsent } from "../lib/analytics"
 
 /** Asks before any analytics cookie is set. "Cookie settings" in the footer reopens it. */
@@ -25,13 +26,8 @@ export const ConsentBanner = ({ forceOpen = false, onDone }: { forceOpen?: boole
     >
       <Text size="sm">
         We'd like to use Google Analytics cookies to understand how the site is used. No personal details are sent.{" "}
-        <Anchor
-          href="https://policies.google.com/technologies/partner-sites"
-          target="_blank"
-          rel="noopener noreferrer"
-          size="sm"
-        >
-          Learn more
+        <Anchor component={Link} to="/privacy" size="sm">
+          Privacy policy
         </Anchor>
       </Text>
       <Group justify="flex-end" mt="sm" gap="xs">

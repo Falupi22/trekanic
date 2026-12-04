@@ -1,7 +1,7 @@
 import { Alert, Anchor, Box, Button, Card, Center, PasswordInput, Stack, Text, TextInput, Title } from "@mantine/core"
 import { IconAlertCircle } from "@tabler/icons-react"
 import { FormEvent, useState } from "react"
-import { Navigate } from "react-router-dom"
+import { Link, Navigate } from "react-router-dom"
 import { ApiError } from "../api/client"
 import { useAuth } from "../auth/AuthProvider"
 import { trackEvent } from "../lib/analytics"
@@ -93,6 +93,13 @@ const LoginPage = () => {
         </Text>
         <Text ta="center" size="sm" c="dimmed">
           Forgot your password? Ask the workshop to reset it.
+        </Text>
+        <Text ta="center" size="xs" c="dimmed">
+          By signing in you agree to the use of your data as described in the{" "}
+          <Anchor component={Link} to="/privacy" size="xs">
+            Privacy Policy
+          </Anchor>
+          .
         </Text>
       </Stack>
     </Center>

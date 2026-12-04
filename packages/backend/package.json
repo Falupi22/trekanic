@@ -12,7 +12,8 @@
     "test": "vitest run",
     "demo": "ts-node --transpile-only scripts/demo.ts",
     "seed": "ts-node --transpile-only scripts/seed.ts",
-    "create-user": "ts-node --transpile-only scripts/create-user.ts"
+    "create-user": "ts-node --transpile-only scripts/create-user.ts",
+    "delete-user": "ts-node --transpile-only scripts/delete-user.ts"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",

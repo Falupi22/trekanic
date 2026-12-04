@@ -55,6 +55,8 @@ Sign in as `customer@example.com` / `customer-password` or `admin@example.com` /
 3. Copy `packages/frontend/.env.example` to `packages/frontend/.env`. Set `VITE_API_URL` and, optionally, `VITE_GA_MEASUREMENT_ID` for Google Analytics. Analytics only loads after the visitor accepts the cookie banner.
 4. Load CTC's catalogue (service categories with their icons, services and prices, mechanics) from `./assets/data` with `npm run seed -w @trekanic/backend`. It is safe to run again, and products are created automatically from catalog numbers.
 5. Create accounts with `npm run create-user -w @trekanic/backend -- <email> <password> [--admin]`. Users from Trekanic 1.x keep working, and their passwords are hashed on first sign-in.
+   To answer a privacy deletion request, run `npm run delete-user -w @trekanic/backend -- <email>`. It deletes the account with its appointments, holds, alerts and sessions, and cannot be undone.
+   The Privacy Policy (`/privacy`) and Accessibility Statement (`/accessibility`) take the operator and contact email from `packages/frontend/src/legal/site.ts`. If Google Analytics is on, set its data retention to 2 months to match the policy.
 6. Run `npm run start:all` for development, or `npm run build:all` and then `npm start -w @trekanic/backend` and host `packages/frontend/dist` (Vercel config included).
 
 ### Checks

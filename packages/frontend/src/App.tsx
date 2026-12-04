@@ -1,9 +1,11 @@
-import { Container, Group, Text } from "@mantine/core"
+import { Anchor, Container, Group, Text } from "@mantine/core"
 import { lazy, Suspense } from "react"
-import { createBrowserRouter, RouterProvider } from "react-router-dom"
+import { createBrowserRouter, Link, RouterProvider } from "react-router-dom"
 import RequireAuth from "./auth/RequireAuth"
 import { ConsentBanner, CookieSettingsLink } from "./components/ConsentBanner"
 import Layout from "./components/Layout"
+import AccessibilityPage from "./legal/AccessibilityPage"
+import PrivacyPage from "./legal/PrivacyPage"
 import AccountPage from "./pages/AccountPage"
 import LoginPage from "./pages/LoginPage"
 import NotFound from "./pages/NotFound"
@@ -20,7 +22,15 @@ const Shell = () => (
         <Text size="xs" c="dimmed">
           © CTC · Service booking by Trekanic
         </Text>
-        <CookieSettingsLink />
+        <Group gap="md">
+          <Anchor component={Link} to="/privacy" size="xs" c="dimmed">
+            Privacy
+          </Anchor>
+          <Anchor component={Link} to="/accessibility" size="xs" c="dimmed">
+            Accessibility
+          </Anchor>
+          <CookieSettingsLink />
+        </Group>
       </Group>
     </Container>
     <ConsentBanner />
@@ -51,6 +61,8 @@ export const routes = [
           </RequireAuth>
         ),
       },
+      { path: "/privacy", element: <PrivacyPage /> },
+      { path: "/accessibility", element: <AccessibilityPage /> },
       { path: "/unauthorized", element: <Unauthorized /> },
       { path: "*", element: <NotFound /> },
     ],
