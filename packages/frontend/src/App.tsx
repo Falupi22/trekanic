@@ -1,60 +1,64 @@
-import { Box, ChakraProvider } from "@chakra-ui/react"
-import "devextreme/dist/css/dx.light.css"
-import React from "react"
-import { Navigate, RouterProvider, createBrowserRouter } from "react-router-dom"
-import "../src/styles/style.css"
-import { Account, Admin, Home, Layout } from "./components"
-import { theme } from "./theme/theme"
-import { PrivateRoute, ROUTE_ACCOUNT, ROUTE_ADMIN, ROUTE_LOGIN, ROUTE_ROOT } from "./utils/routes"
-import ErrorBoundary from "./utils/routes/ErrorRoute"
+import { Container, Group, Text } from "@mantine/core"
+import { lazy, Suspense } from "react"
+import { createBrowserRouter, RouterProvider } from "react-router-dom"
+import RequireAuth from "./auth/RequireAuth"
+import { ConsentBanner, CookieSettingsLink } from "./components/ConsentBanner"
+import Layout from "./components/Layout"
+import AccountPage from "./pages/AccountPage"
+import LoginPage from "./pages/LoginPage"
+import NotFound from "./pages/NotFound"
+import Unauthorized from "./pages/Unauthorized"
 
-function App() {
-  console.log(process.env.REACT_APP_URL)
-  const router = createBrowserRouter([
-    {
-      element: <Layout />,
-      children: [
-        {
-          path: ROUTE_ROOT,
-          element: <Home />,
-          errorElement: <ErrorBoundary />,
-        },
-        {
-          path: ROUTE_LOGIN,
-          element: <Navigate to={ROUTE_ROOT} />,
-          errorElement: <ErrorBoundary />,
-        },
-        {
-          path: ROUTE_ACCOUNT,
-          element: (
-            <PrivateRoute>
-              <Account />
-            </PrivateRoute>
-          ),
-          errorElement: <Navigate to={ROUTE_ROOT} />,
-        },
-        {
-          path: ROUTE_ADMIN,
-          element: (
-            <PrivateRoute>
-              <Admin />
-            </PrivateRoute>
-          ),
-          errorElement: <Navigate to={ROUTE_ROOT} />,
-        },
-      ],
-    },
-  ])
+// The calendar is large and only admins need it.
+const AdminPage = lazy(() => import("./pages/AdminPage"))
 
-  return (
-    <>
-      <ChakraProvider theme={theme}>
-        <Box height="100%">
-          <RouterProvider router={router} />
-        </Box>
-      </ChakraProvider>
-    </>
-  )
-}
+const Shell = () => (
+  <>
+    <Layout />
+    <Container size="xl" py="md" component="footer">
+      <Group justify="space-between">
+        <Text size="xs" c="dimmed">
+          © CTC · Service booking by Trekanic
+        </Text>
+        <CookieSettingsLink />
+      </Group>
+    </Container>
+    <ConsentBanner />
+  </>
+)
+
+export const routes = [
+  {
+    element: <Shell />,
+    children: [
+      { path: "/", element: <LoginPage /> },
+      { path: "/login", element: <LoginPage /> },
+      {
+        path: "/account",
+        element: (
+          <RequireAuth>
+            <AccountPage />
+          </RequireAuth>
+        ),
+      },
+      {
+        path: "/admin",
+        element: (
+          <RequireAuth admin>
+            <Suspense fallback={null}>
+              <AdminPage />
+            </Suspense>
+          </RequireAuth>
+        ),
+      },
+      { path: "/unauthorized", element: <Unauthorized /> },
+      { path: "*", element: <NotFound /> },
+    ],
+  },
+]
+
+const router = createBrowserRouter(routes)
+
+const App = () => <RouterProvider router={router} />
 
 export default App

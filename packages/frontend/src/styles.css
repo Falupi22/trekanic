@@ -1,0 +1,223 @@
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -48px;
+  z-index: 1000;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: var(--mantine-primary-color-filled);
+  color: var(--mantine-primary-color-contrast);
+}
+.skip-link:focus {
+  top: 8px;
+}
+
+/* Dark header in both modes: CTC's logo has white lettering. */
+.site-header {
+  background: #0b0b0d;
+  border-bottom: 3px solid var(--mantine-color-ctc-6);
+}
+.logo-divider {
+  border-inline-start: 1px solid rgba(255, 255, 255, 0.25);
+  padding-inline-start: 12px;
+}
+
+.login-bg {
+  background: radial-gradient(55rem 28rem at 8% -12%, rgba(237, 27, 36, 0.16), transparent 60%),
+    radial-gradient(50rem 30rem at 110% 115%, rgba(4, 25, 78, 0.18), transparent 60%);
+}
+
+/* Category icons are single-colour SVGs drawn in black; invert them on dark backgrounds. */
+[data-mantine-color-scheme="dark"] .category-icon {
+  filter: invert(1);
+}
+
+.consent-banner {
+  position: fixed;
+  inset: auto 16px 16px auto;
+  max-width: 420px;
+  z-index: 300;
+}
+@media (max-width: 36em) {
+  .consent-banner {
+    inset: auto 8px 8px 8px;
+    max-width: none;
+  }
+}
+
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+/* FullCalendar, themed with Mantine variables so it follows light/dark mode */
+.fc {
+  --fc-border-color: var(--mantine-color-default-border);
+  --fc-page-bg-color: var(--mantine-color-body);
+  --fc-neutral-bg-color: var(--mantine-color-default-hover);
+  --fc-list-event-hover-bg-color: var(--mantine-color-default-hover);
+  --fc-today-bg-color: var(--mantine-primary-color-light);
+  --fc-now-indicator-color: var(--mantine-color-red-6);
+  --fc-button-bg-color: var(--mantine-color-default);
+  --fc-button-border-color: var(--mantine-color-default-border);
+  --fc-button-text-color: var(--mantine-color-text);
+  --fc-button-hover-bg-color: var(--mantine-color-default-hover);
+  --fc-button-hover-border-color: var(--mantine-color-default-border);
+  --fc-button-active-bg-color: var(--mantine-primary-color-filled);
+  --fc-button-active-border-color: var(--mantine-primary-color-filled);
+  font-size: 0.9rem;
+}
+.fc .fc-button-primary:not(:disabled).fc-button-active {
+  color: var(--mantine-primary-color-contrast);
+}
+.fc .fc-toolbar-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.fc .fc-event {
+  cursor: pointer;
+  border-radius: 6px;
+}
+.fc .fc-event:focus-visible {
+  outline: 3px solid var(--mantine-color-text);
+  outline-offset: 2px;
+}
+.fc-event-body {
+  padding: 2px 4px;
+  overflow: hidden;
+  color: #fff;
+}
+.fc-event-meta {
+  font-size: 0.75rem;
+  opacity: 0.9;
+  overflow-wrap: anywhere; /* long emails must not push the list view wider than a phone */
+}
+.fc .fc-list-event-time {
+  white-space: normal;
+}
+.fc-list-event .fc-event-body {
+  color: inherit;
+}
+/* ---- a little life: entrances, hover lift, live dot ---- */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise-in {
+  animation: rise-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.user-banner {
+  color: #fff;
+  background: radial-gradient(circle at 92% -20%, rgba(237, 27, 36, 0.55), transparent 55%),
+    radial-gradient(circle at 0% 120%, rgba(4, 25, 78, 0.9), transparent 60%),
+    linear-gradient(120deg, #0b0b0d 0%, #1a1d29 60%, #04194e 100%);
+  border: 0;
+  overflow: hidden;
+}
+.user-banner .banner-muted {
+  color: rgba(255, 255, 255, 0.72);
+}
+.user-banner .banner-name {
+  color: #fff;
+}
+.user-banner .banner-stats {
+  margin: 0;
+}
+.user-banner .banner-stats dd {
+  color: #fff;
+}
+.user-avatar {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+}
+
+.appointment-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.appointment-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--mantine-shadow-md);
+}
+
+@keyframes live-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(64, 192, 87, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(64, 192, 87, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(64, 192, 87, 0);
+  }
+}
+.live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #40c057;
+  animation: live-pulse 2s infinite;
+  display: inline-block;
+}
+.live-dot--off {
+  background: #fab005;
+  animation: none;
+}
+
+@keyframes bell-ring {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  10%,
+  30% {
+    transform: rotate(12deg);
+  }
+  20%,
+  40% {
+    transform: rotate(-12deg);
+  }
+  50% {
+    transform: rotate(0);
+  }
+}
+.bell-ring svg {
+  animation: bell-ring 2.4s ease-in-out 0.4s 2;
+  transform-origin: 50% 10%;
+}
+
+.new-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mantine-color-ctc-6);
+  display: inline-block;
+}
+.history-unread .mantine-Timeline-itemTitle {
+  font-weight: 700;
+}
+
+.hold-progress .mantine-Progress-section {
+  transition: width 1s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in,
+  .live-dot,
+  .bell-ring svg {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

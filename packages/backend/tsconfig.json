@@ -3,17 +3,13 @@
     "target": "es2022",
     "module": "commonjs",
     "moduleResolution": "node",
-    "declaration": true,
     "strict": true,
-    "incremental": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "rootDir": "./src",
     "outDir": "./build",
-    "composite": true,
-    "noImplicitAny": false, // Allows implicit any types (optional)
-    "strictNullChecks": false, // Allows strict null checks (optional)
-    "typeRoots" : ["./src/types", "./node_modules/@types"]
-  }
+    "composite": true
+  },
+  "include": ["src"]
 }

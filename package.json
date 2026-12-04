@@ -7,16 +7,17 @@
     "packages/*"
   ],
   "scripts": {
-    "build:frontend": "cd packages/frontend && tsc --build --verbose",
-    "build:backend": "cd packages/backend && tsc --build --verbose",
-    "build:all": "concurrently \"npm run build:frontend\" \"npm run build:backend\"",
-    "lint": "eslint \"packages/**/*.ts\" --fix",
-    "start:frontend": "cd packages/frontend && npm start",
-    "start:backend": "cd packages/backend && npm run dev",
+    "build:frontend": "npm run build -w @trekanic/frontend",
+    "build:backend": "npm run build -w @trekanic/backend",
+    "build:all": "npm run build:backend && npm run build:frontend",
+    "test": "npm test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint \"packages/**/*.{ts,tsx}\" --fix",
+    "start:frontend": "npm run dev -w @trekanic/frontend",
+    "start:backend": "npm run dev -w backend",
     "start:all": "concurrently \"npm run start:frontend\" \"npm run start:backend\""
   },
   "devDependencies": {
-    "@types/passport": "^1.0.17",
     "@typescript-eslint/eslint-plugin": "^5.44.0",
     "@typescript-eslint/parser": "^5.44.0",
     "concurrently": "^8.2.2",
@@ -39,5 +40,8 @@
   "main": "index.js",
   "keywords": [],
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "overrides": {
+    "ws": "^8.23.1"
+  }
 }

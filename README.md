@@ -22,66 +22,61 @@ Trekanic is a premium online scheduling platform designed for exclusive clients 
 
 ## Features
 
-- **Easy Scheduling:** Clients can book appointments with just a few taps.
-- **Appointment Management:** Modify or cancel appointments easily.
-- **Notifications:** Receive reminders and notifications about changes in your appointments.
-- **Exclusive Access:** Only available to verified, exclusive customers.
-- **User-Friendly Interface:** Intuitive and easy-to-navigate platform.
+- **Live schedule:** booking, rescheduling and cancelling update every open screen instantly over Socket.IO. Customers get a notification when the workshop moves or cancels their appointment.
+- **Only real free times:** the booking form shows only the days and hours a mechanic is actually free. The server guarantees no double booking, even when two people click at the same moment.
+- **5-minute holds:** picking a time in the booking form keeps it for you for 5 minutes, with a countdown. If you don't book, it goes back to everyone (stored in MongoDB with an expiry index, no extra services). The workshop comes first: an admin can still book a held time, and the customer who held it is told right away (live and in their alert history). A hold is taken only when no other mechanic is free at that time.
+- **Alert history:** a tab with everything that happened to your bookings (or, for admins, what customers did), with an unread badge on the header bell.
+- **Admin calendar:** week, day and list views, colour-coded per mechanic with filters. On phones it switches to a list.
+- **Email notices:** customers are emailed when an admin edits or cancels their appointment.
+- **Accessible & responsive:** keyboard and screen-reader friendly, light and dark mode, works from 320px phones to wide screens.
+- **Secure by default:** hashed passwords, session cookies, CORS allowlist, CSRF protection, rate-limited login, per-account limits on bookings and holds, validated input, idempotent booking.
 
 ## Getting Started
 
 ### Prerequisites
 
-Before you begin, ensure you meet the following requirements:
+- Node 20+
+- MongoDB (or run the in-memory demo below, which needs nothing else)
 
-- Node v20.15.0
+### Try it in one minute (demo data, nothing saved)
 
-### Installation
+```bash
+npm install
+npm run demo -w @trekanic/backend     # API on :8765 with sample data
+npm run start:frontend                # web app on http://localhost:5173
+```
 
-1. Clone the repo
-2. `npm install` (containing repo first, then client and server repos)
-3. Create a .env for the server, then configure :
+Sign in as `customer@example.com` / `customer-password` or `admin@example.com` / `admin-password`.
 
-- SESSION_SECRET (for the sessions)
-- DB_CONNECTION_STRING (your DB)
-- PORT (of the server)
-- EMAIL (email of the bot that sends notifications)
-- PASSWORD (password of the bot that sends notifications)
+### Real setup
 
-4. Configure your DB with all the data (appointments are optional) from ./assets/data. There is no data creation besides products and appointments in this app, hence the app assumes that this data exists. Products are auto created when entering a new catalog number when creating a new appointment!
-5. Run with the designated scripts in the corresponding package.json file of each subrepo, or run for both subrepos
-   from the parent folder. For example:
-   `npm run build:all`
-   `npm run start:all` (Not for production)
+1. `npm install` in the repository root (installs both packages).
+2. Copy `packages/backend/.env.example` to `packages/backend/.env` and fill it in. In production, `SESSION_SECRET` and `CORS_ORIGINS` are required.
+3. Copy `packages/frontend/.env.example` to `packages/frontend/.env`. Set `VITE_API_URL` and, optionally, `VITE_GA_MEASUREMENT_ID` for Google Analytics. Analytics only loads after the visitor accepts the cookie banner.
+4. Load CTC's catalogue (service categories with their icons, services and prices, mechanics) from `./assets/data` with `npm run seed -w @trekanic/backend`. It is safe to run again, and products are created automatically from catalog numbers.
+5. Create accounts with `npm run create-user -w @trekanic/backend -- <email> <password> [--admin]`. Users from Trekanic 1.x keep working, and their passwords are hashed on first sign-in.
+6. Run `npm run start:all` for development, or `npm run build:all` and then `npm start -w @trekanic/backend` and host `packages/frontend/dist` (Vercel config included).
+
+### Checks
+
+```bash
+npm test          # back-end API, scheduling and Socket.IO tests + front-end tests (incl. axe accessibility scans)
+npm run typecheck
+```
 
 ## User Guide
 
-### Booking an Appointment
+### Customers
 
-1. **Log In:** Enter your exclusive client credentials to log in.
-2. **Main page:** At the upper right corner of the appointment's list a plus button appears. Click it!
-3. **Pick a Date and Time:** Set the values you wish.
-4. **Confirm:** Review your appointment details and confirm the booking.
+- **Book:** press **Book appointment**, choose the service, enter your bike's catalog number and the problem, then pick a free day and time.
+- **Reschedule or cancel:** use the buttons on the appointment card. Cancelling asks for confirmation.
+- When you pick a time, it's yours for 5 minutes while you finish the form. If the workshop needs that exact time, you'll get a message and can pick another.
+- If the workshop changes your appointment, you'll see it immediately and get an email. Everything is also listed under **Alert history** (the bell at the top).
 
-### Modifying an Appointment
+### Admins
 
-1. **Log In:** Enter your exclusive client credentials to log in.
-2. **Main page:** Any appointment has a hamburger-like button on the upper right. Hover on it and an edit button will appear. Click it!
-3. **Edit:** Make the necessary changes.
-4. **Save:** Save your changes.
-
-### Cancelling an Appointment
-
-1. **Log In:** Enter your exclusive client credentials to log in.
-2. **Main page:** Any appointment has a hamburger-like button on the upper right. Hover on it and a bin button will appear. Click it!
-3. **Cancel:** Select the appointment you wish to cancel and confirm the cancellation.
-
-### Admin Tasks
-
-1. **Log In:** Enter your exclusive client credentials to log in (admin credentials).
-2. **Main page:** Use the scheduler to explore appointments. Click on one to edit or delete it.
-3. **Edit/Delete:** Set your values, the click edit, or delete the appointment permanently.
-4. **Auto Email:** An email will be sent to the email address of the customer regarding the change or cancellation of the appointment.
+- The schedule shows the current week. Use the arrows, or switch between **Day**, **Week** and **List**. Click a mechanic chip to hide or show their appointments.
+- Click an appointment to edit it (including reassigning the mechanic) or cancel it. The customer is notified automatically.
 
 ## License
 
